@@ -1,0 +1,16 @@
+{
+  "name": "lookback-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/engine.js --bundle --minify --format=esm --target=es2022 --outfile=../static/engine.js --legal-comments=none",
+    "watch": "npm run build -- --watch"
+  },
+  "dependencies": {
+    "satellite.js": "^5.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

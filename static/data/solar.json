@@ -1,0 +1,476 @@
+{
+ "au": 149597870.7,
+ "sun": {
+  "radius": 695700,
+  "pole": [
+   286.13,
+   63.87,
+   84.176,
+   14.1844
+  ]
+ },
+ "planets": [
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "radius": 2439.7,
+   "pole": [
+    281.0103,
+    61.4155,
+    329.5988,
+    6.1385108
+   ],
+   "color": "#b8aa9a",
+   "year": 87.969,
+   "day": 4222.6,
+   "gravity": 3.7,
+   "temp": "430 °C by day, −180 °C by night",
+   "line": "The fastest planet has the slowest days",
+   "facts": [
+    "From one sunrise to the next takes 176 Earth days. Mercury goes round the Sun twice in that time.",
+    "It is the closest planet to the Sun and still has water ice, in polar craters that sunlight never reaches.",
+    "Its iron core fills about 85% of its radius. Mercury is mostly core, with a thin coat of rock."
+   ],
+   "elements": [
+    0.38709927,
+    0.20563593,
+    7.00497902,
+    252.2503235,
+    77.45779628,
+    48.33076593
+   ],
+   "rates": [
+    3.7e-07,
+    1.906e-05,
+    -0.00594749,
+    149472.67411175,
+    0.16047689,
+    -0.12534081
+   ]
+  },
+  {
+   "id": "venus",
+   "name": "Venus",
+   "radius": 6051.8,
+   "pole": [
+    272.76,
+    67.16,
+    160.2,
+    -1.4813688
+   ],
+   "color": "#e8c98a",
+   "year": 224.701,
+   "day": 2802.0,
+   "gravity": 8.87,
+   "temp": "465 °C, day and night",
+   "line": "Hotter than Mercury, though twice as far from the Sun",
+   "facts": [
+    "Its carbon dioxide air traps so much heat that lead would melt on the ground, at the poles, at midnight.",
+    "It turns backwards, and so slowly that one full spin takes longer than its year.",
+    "Clouds of sulphuric acid hide the surface completely. The map on this globe was made by radar, from NASA's Magellan orbiter."
+   ],
+   "elements": [
+    0.72333566,
+    0.00677672,
+    3.39467605,
+    181.9790995,
+    131.60246718,
+    76.67984255
+   ],
+   "rates": [
+    3.9e-06,
+    -4.107e-05,
+    -0.0007889,
+    58517.81538729,
+    0.00268329,
+    -0.27769418
+   ]
+  },
+  {
+   "id": "earth",
+   "name": "Earth",
+   "radius": 6378.1,
+   "pole": [
+    0.0,
+    90.0,
+    190.147,
+    360.9856235
+   ],
+   "color": "#7fb4e6",
+   "year": 365.256,
+   "day": 24.0,
+   "gravity": 9.81,
+   "temp": "15 °C on average",
+   "line": "The only place anyone has ever lived",
+   "facts": [
+    "The line between night and day on this globe is where it really is at this moment.",
+    "The air you can breathe is about 5 km thick. On this globe that is thinner than a line one pixel wide.",
+    "The Moon is moving away by 3.8 cm a year, about as fast as fingernails grow."
+   ],
+   "elements": [
+    1.00000261,
+    0.01671123,
+    -1.531e-05,
+    100.46457166,
+    102.93768193,
+    0.0
+   ],
+   "rates": [
+    5.62e-06,
+    -4.392e-05,
+    -0.01294668,
+    35999.37244981,
+    0.32327364,
+    0.0
+   ]
+  },
+  {
+   "id": "mars",
+   "name": "Mars",
+   "radius": 3396.2,
+   "pole": [
+    317.269202,
+    54.432516,
+    176.049863,
+    350.891982443
+   ],
+   "color": "#d9835a",
+   "year": 686.98,
+   "day": 24.66,
+   "gravity": 3.71,
+   "temp": "−65 °C on average",
+   "line": "A small, cold desert with blue sunsets",
+   "facts": [
+    "Olympus Mons stands about 22 km high, two and a half times the height of Everest above sea level.",
+    "Its day is only 40 minutes longer than ours. People who drive the rovers live on Mars time and drift around the clock.",
+    "Rivers once ran here. Curiosity has driven over rounded pebbles that flowing water carried."
+   ],
+   "elements": [
+    1.52371034,
+    0.0933941,
+    1.84969142,
+    -4.55343205,
+    -23.94362959,
+    49.55953891
+   ],
+   "rates": [
+    1.847e-05,
+    7.882e-05,
+    -0.00813131,
+    19140.30268499,
+    0.44441088,
+    -0.29257343
+   ]
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter",
+   "radius": 71492,
+   "pole": [
+    268.056595,
+    64.495303,
+    284.95,
+    870.536
+   ],
+   "color": "#e3c39e",
+   "year": 4332.59,
+   "day": 9.93,
+   "gravity": 24.79,
+   "temp": "−110 °C at the cloud tops",
+   "line": "More massive than all the other planets put together",
+   "facts": [
+    "It holds two and a half times the mass of the other seven combined.",
+    "The Great Red Spot is a storm wider than Earth. It has been watched since at least 1831, and it is shrinking.",
+    "A day lasts under ten hours. The spin is fast enough to make the planet visibly wider at its equator."
+   ],
+   "elements": [
+    5.202887,
+    0.04838624,
+    1.30439695,
+    34.39644051,
+    14.72847983,
+    100.47390909
+   ],
+   "rates": [
+    -0.00011607,
+    -0.00013253,
+    -0.00183714,
+    3034.74612775,
+    0.21252668,
+    0.20469106
+   ]
+  },
+  {
+   "id": "saturn",
+   "name": "Saturn",
+   "radius": 60268,
+   "pole": [
+    40.589,
+    83.537,
+    38.9,
+    810.7939024
+   ],
+   "color": "#ead7a6",
+   "year": 10759.22,
+   "day": 10.7,
+   "gravity": 10.44,
+   "temp": "−140 °C at the cloud tops",
+   "line": "Rings as wide as the road to the Moon, and thinner than a house",
+   "facts": [
+    "The main rings span about 270,000 km, yet in most places they are only around 10 metres thick.",
+    "They are nearly pure water ice, in pieces from dust grains to boulders the size of houses.",
+    "Saturn is less dense than water. Its moon Enceladus sprays salty ocean water into space through cracks in its ice."
+   ],
+   "elements": [
+    9.53667594,
+    0.05386179,
+    2.48599187,
+    49.95424423,
+    92.59887831,
+    113.66242448
+   ],
+   "rates": [
+    -0.0012506,
+    -0.00050991,
+    0.00193609,
+    1222.49362201,
+    -0.41897216,
+    -0.28867794
+   ]
+  },
+  {
+   "id": "uranus",
+   "name": "Uranus",
+   "radius": 25559,
+   "pole": [
+    257.311,
+    -15.175,
+    203.81,
+    -501.1600928
+   ],
+   "color": "#a9dde0",
+   "year": 30688.5,
+   "day": 17.24,
+   "gravity": 8.87,
+   "temp": "−195 °C at the cloud tops",
+   "line": "The planet that rolls around the Sun on its side",
+   "facts": [
+    "It is tipped by 98 degrees, probably by an ancient collision. Each pole gets about 42 years of sunlight, then 42 years of dark.",
+    "Only one spacecraft has ever visited: Voyager 2, for a few hours in January 1986.",
+    "It was the first planet found with a telescope, by William Herschel in 1781. He first took it for a comet."
+   ],
+   "elements": [
+    19.18916464,
+    0.04725744,
+    0.77263783,
+    313.23810451,
+    170.9542763,
+    74.01692503
+   ],
+   "rates": [
+    -0.00196176,
+    -4.397e-05,
+    -0.00242939,
+    428.48202785,
+    0.40805281,
+    0.04240589
+   ]
+  },
+  {
+   "id": "neptune",
+   "name": "Neptune",
+   "radius": 24764,
+   "pole": [
+    299.36,
+    43.46,
+    249.978,
+    541.1397757
+   ],
+   "color": "#6f9be8",
+   "year": 60182,
+   "day": 16.11,
+   "gravity": 11.15,
+   "temp": "−200 °C at the cloud tops",
+   "line": "Found with a pencil before it was found with a telescope",
+   "facts": [
+    "Uranus kept drifting off its predicted path. In 1846 Urbain Le Verrier worked out where an unseen planet had to be, and it was there.",
+    "Its winds pass 2,000 km/h, the fastest measured on any planet.",
+    "It has been round the Sun once since its discovery. That first birthday was in 2011."
+   ],
+   "elements": [
+    30.06992276,
+    0.00859048,
+    1.77004347,
+    -55.12002969,
+    44.96476227,
+    131.78422574
+   ],
+   "rates": [
+    0.00026291,
+    5.105e-05,
+    0.00035372,
+    218.45945325,
+    -0.32241464,
+    -0.00508664
+   ]
+  },
+  {
+   "id": "pluto",
+   "name": "Pluto",
+   "radius": 1188.3,
+   "pole": [
+    132.993,
+    -6.163,
+    302.695,
+    56.3625225
+   ],
+   "color": "#d8c3a8",
+   "year": 90560,
+   "day": 153.3,
+   "gravity": 0.62,
+   "temp": "−230 °C on average",
+   "line": "A dwarf planet with a heart of frozen nitrogen",
+   "facts": [
+    "The pale heart is a glacier of nitrogen ice about 1,000 km across, slowly churning and wiping away its own craters.",
+    "It was found in 1930 and will not finish its first orbit since then until 2178.",
+    "Its moon Charon is half its width. The two always keep the same face to each other as they turn."
+   ],
+   "elements": [
+    39.48211675,
+    0.2488273,
+    17.14001206,
+    238.92903833,
+    224.06891629,
+    110.30393684
+   ],
+   "rates": [
+    -0.00031596,
+    5.17e-05,
+    4.818e-05,
+    145.20780515,
+    -0.04062942,
+    -0.01183482
+   ]
+  }
+ ],
+ "moons": [
+  {
+   "id": "moon",
+   "name": "Moon",
+   "parent": "earth",
+   "a": 384400,
+   "period": 27.321661,
+   "radius": 1737.4
+  },
+  {
+   "id": "io",
+   "name": "Io",
+   "parent": "jupiter",
+   "a": 421800,
+   "period": 1.769138,
+   "radius": 1821.6
+  },
+  {
+   "id": "europa",
+   "name": "Europa",
+   "parent": "jupiter",
+   "a": 671100,
+   "period": 3.551181,
+   "radius": 1560.8
+  },
+  {
+   "id": "ganymede",
+   "name": "Ganymede",
+   "parent": "jupiter",
+   "a": 1070400,
+   "period": 7.154553,
+   "radius": 2631.2
+  },
+  {
+   "id": "callisto",
+   "name": "Callisto",
+   "parent": "jupiter",
+   "a": 1882700,
+   "period": 16.689018,
+   "radius": 2410.3
+  },
+  {
+   "id": "enceladus",
+   "name": "Enceladus",
+   "parent": "saturn",
+   "a": 238400,
+   "period": 1.370218,
+   "radius": 252.1
+  },
+  {
+   "id": "titan",
+   "name": "Titan",
+   "parent": "saturn",
+   "a": 1221900,
+   "period": 15.945421,
+   "radius": 2574.7
+  },
+  {
+   "id": "triton",
+   "name": "Triton",
+   "parent": "neptune",
+   "a": 354800,
+   "period": -5.876854,
+   "radius": 1353.4
+  },
+  {
+   "id": "charon",
+   "name": "Charon",
+   "parent": "pluto",
+   "a": 19591,
+   "period": 6.387221,
+   "radius": 606
+  }
+ ],
+ "rings": {
+  "saturn": [
+   [
+    1.11,
+    1.236,
+    0.06
+   ],
+   [
+    1.239,
+    1.526,
+    0.24
+   ],
+   [
+    1.526,
+    1.949,
+    0.9
+   ],
+   [
+    1.949,
+    2.025,
+    0.1
+   ],
+   [
+    2.025,
+    2.214,
+    0.62
+   ],
+   [
+    2.219,
+    2.269,
+    0.6
+   ]
+  ],
+  "uranus": [
+   [
+    1.94,
+    1.955,
+    0.1
+   ],
+   [
+    1.99,
+    2.006,
+    0.3
+   ]
+  ]
+ }
+}

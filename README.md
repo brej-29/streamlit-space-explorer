@@ -1,207 +1,112 @@
-<div align="center">
-  <h1>🛰️ Streamlit Space Explorer</h1>
-  <p><i>Explore NASA data in one elegant app: APOD with share cards & favorites, a NASA Images search gallery, a live Earth events map (EONET), and a Near-Earth Objects mini-terminal — built with Streamlit</i></p>
-</div>
+# Lookback
 
-<br>
+Looking out is looking back. Light takes time to travel, so everything in the sky appears as it was when its light left.
 
-<div align="center">
-  <a href="https://github.com/brej-29/streamlit-space-explorer">
-    <img alt="Last Commit" src="https://img.shields.io/github/last-commit/brej-29/streamlit-space-explorer">
-  </a>
-  <img alt="Language" src="https://img.shields.io/badge/Language-Python-blue">
-  <img alt="Framework" src="https://img.shields.io/badge/Framework-Streamlit-ff4b4b">
-  <img alt="APIs" src="https://img.shields.io/badge/APIs-NASA%20APOD%20%7C%20Images%20API%20%7C%20EONET%20v3%20%7C%20NeoWs-8A2BE2">
-  <img alt="Database" src="https://img.shields.io/badge/DB-MongoDB-brightgreen">
-  <img alt="License" src="https://img.shields.io/badge/License-MIT-black">
-</div>
+Lookback is a Streamlit app that flies you from the sunrise over your own planet to the oldest light in the universe. Behind every page is one continuous 3D universe with true sizes, distances and positions. Changing page flies the camera through it, and a clock shows how old the view is.
 
-<div align="center">
-  <br>
-  <b>Built with the tools and technologies:</b>
-  <br><br>
-  <code>Python</code> | <code>Streamlit</code> | <code>Pandas</code> | <code>PyDeck</code> | <code>Requests</code> | <code>Pillow</code> | <code>qrcode</code> | <code>PyMongo</code>
-</div>
+![The Sun rising over the night side of Earth](docs/home.webp)
 
----
+## What you can do
 
-## **Screenshot**
+**Leave home.** Scroll from low orbit to 13.8 billion years ago, past the Moon, the planets, the nearest stars, the Milky Way and the cosmic web.
 
-<!-- Replace with your own screenshots -->
-<img width="1260" height="913" alt="image" src="https://github.com/user-attachments/assets/563d8d6f-54d9-4077-b71f-276f980847e0" />
+**See Earth right now.** Daylight falls where it falls this minute. Click any fire, storm, volcano or iceberg NASA is tracking, and watch the space station go round.
 
-<img width="1260" height="914" alt="image" src="https://github.com/user-attachments/assets/128329da-0359-419f-beff-09207b41ae1e" />
+![Earth with live events and the space station](docs/earth.webp)
 
-<img width="1256" height="919" alt="image" src="https://github.com/user-attachments/assets/4fd436e5-3418-407c-9ad5-9bb2e61a82c2" />
+**Follow asteroids.** Every known rock passing within 20 Moon distances over two weeks, with its real distance, speed and time, drawn to scale beside things you know.
 
-<img width="1259" height="919" alt="image" src="https://github.com/user-attachments/assets/a70802fc-a377-4402-984f-f8c34a3c4f85" />
+![Asteroids passing Earth](docs/asteroids.webp)
 
----
+**Visit the planets.** They sit where they really are, today or on any date from 1800 to 2049. You can also find out how old you are on each one.
 
-## **Table of Contents**
-* [Overview](#overview)
-* [Features](#features)
-* [Getting Started](#getting-started)
-    * [Project Structure](#project-structure)
-    * [Prerequisites](#prerequisites)
-    * [Installation](#installation)
-    * [Configuration](#configuration)
-    * [Usage](#usage)
-* [Design Notes](#design-notes)
-* [Limitations](#limitations)
-* [Roadmap](#roadmap)
-* [License](#license)
-* [Contact](#contact)
-* [References](#references)
+![Saturn, with its shadow on its rings](docs/saturn.webp)
 
----
+**Explore other worlds.** Thousands of stars with known planets, each in its true place in 3D. Drag the year back and watch the discoveries appear, then visit any system.
 
-## **Overview**
+![Every star with known planets](docs/worlds.webp)
 
-**Streamlit Space Explorer** is a recruiter-friendly Streamlit app showcasing practical API integration, caching, and persistence:
+![The seven planets of TRAPPIST-1](docs/trappist.webp)
 
-- **APOD (Astronomy Picture of the Day)**: browse by date, random picks; export branded share cards; save favorites to MongoDB. 
-- **Space Search Gallery (NASA Images & Video Library)**: search 140k+ public assets (no key); open full-resolution originals.
-- **Earth Events (EONET v3)**: live natural events (wildfires, storms, volcanoes, sea/ice) with a map and filters. 
-- **NEOs This Week (NeoWs)**: digest of near-Earth objects with date search, sizes, miss distance (km/LD), and speed. 
+**Look at pictures.** The Astronomy Picture of the Day back to 1995, and NASA's whole image library. Save favourites in your browser, or turn one into a postcard.
 
-Secrets are stored via **Streamlit `secrets.toml`** locally and through **Streamlit Community Cloud** on deploy. 
+![An Astronomy Picture of the Day](docs/pictures.webp)
 
-<br>
+## Run it
 
-### **Project Highlights**
-- **Polished UX**: sidebar page switcher, tabs, expander help, toasts, dark/light toggle, deep links via query params, and PNG share-card export.
-- **Robust engineering**: `@st.cache_data` and `@st.cache_resource`, typed helpers, graceful errors, MongoDB indexes, and input validation.
-- **Clean architecture**: `services/` for APIs & DB, `components/` for share-card, single entrypoint `app.py`.
+You need Python 3.11 or newer. There are no API keys, accounts or databases to set up.
 
----
+```bash
+pip install -r requirements.txt
+```
 
-## **Features**
+```bash
+streamlit run app.py
+```
 
-- 🖼️ **APOD**: daily image/video, description, copyright; share-card export (QR + overlay); MongoDB favorites.
-- 🔎 **NASA Images Gallery**: query by keyword; preview grid; open originals; optional favorite save.
-- 🌍 **EONET (v3)**: filter by category, status (open/closed), and look-back window; map and list with links to details.
-- 🪨 **NeoWs**: choose a single date or ≤7-day range; table with **Potentially Hazardous?**, **diameter min/max (m)**, **closest time**, **miss distance (km/LD)**, **relative speed (km/s)**, and **More info** link; inline glossary.
-- 🌓 **Theme toggle**: runtime dark/light switch (demo-friendly).
-- 💾 **Persistence**: favorites stored in MongoDB Atlas with unique index (`user_id`, `apod_date`).
-- 🚀 **Performance**: strategic caching and pagination; requests tuned with timeouts; minimal reruns.
+To put it online, point [Streamlit Community Cloud](https://streamlit.io/cloud) at `app.py`. No secrets are needed.
 
----
+## What is real
 
-## **Getting Started**
+| Shown | Source | Accuracy |
+| --- | --- | --- |
+| Planet positions | JPL approximate orbital elements | Within 0.07° of a full ephemeris on the date tested |
+| Daylight, night and the Moon | Computed from the current time | Subsolar point checked against astropy |
+| Stars | 41,411 stars with measured distances | Nearby constellations bend correctly as you move |
+| Space station | CelesTrak orbit, updated every six hours | Hidden if the orbit can't be fetched |
+| Fires, storms, volcanoes, ice | NASA EONET | Live |
+| Asteroid distance, speed and time | NASA JPL close approach data | Live |
+| Planets around other stars | NASA Exoplanet Archive | Orbits to scale, updated daily |
 
-### **Project Structure**
+Some things have to be drawn from imagination, and the app says so where it matters:
 
-    streamlit-space-explorer/
-    ├─ app.py
-    ├─ components/
-    │  └─ share_card.py
-    ├─ services/
-    │  ├─ apod.py
-    │  ├─ db.py
-    ├─ .streamlit/
-    │  ├─ config.toml
-    │  └─ secrets.toml          # local only; do NOT commit
-    ├─ requirements.txt
-    └─ README.md
+- The direction each asteroid arrives from.
+- The surfaces of planets around other stars, and the enlarged size of those stars and planets.
+- The web of galaxies and the pattern on the oldest light.
+- The clouds on Earth, which are a fixed picture and not today's weather.
 
-### **Prerequisites**
-- Python **3.9+**
-- **NASA API key** (free) for APOD/NeoWs/EONET if rate limits apply — generate at api.nasa.gov.
-- **MongoDB Atlas** free cluster (optional; used for favorites).
+If a service is down, the page shows a saved copy and its date.
 
-### **Installation**
-1) Create & activate a virtual environment:
+## How it works
 
-        python -m venv .venv
-        # Windows:
-        .venv\Scripts\activate
-        # macOS/Linux:
-        source .venv/bin/activate
+```
+app.py                 page setup and navigation
+lookback/views/        one file per page
+lookback/feeds.py      live data, caching and saved copies
+lookback/stage.py      Python's side of the 3D scene
+lookback/snapshots/    the saved copies
+frontend/src/          the 3D scene (three.js), built into static/engine.js
+static/                textures, stars, font and the built scene
+tools/                 scripts that rebuild the data in static/ and snapshots/
+tests/                 parsers, sums, and every page running offline
+```
 
-2) Install dependencies:
+The scene is a single WebGL canvas that lives outside Streamlit's element tree, so it survives reruns and page changes. Python tells it where to look through a small [custom component](https://docs.streamlit.io/develop/concepts/custom-components). A float can't hold both a crater and a galaxy, so positions are kept in double precision and everything is drawn relative to the camera.
 
-        pip install -r requirements.txt
+People who ask their system for less motion get cuts instead of flights.
 
-### **Configuration**
+### Working on it
 
-Create `.streamlit/secrets.toml` (local) and paste your keys (example):
+Run the tests:
 
-        [api]
-        nasa_apod_key = "YOUR_NASA_KEY"
+```bash
+pip install pytest && pytest
+```
 
-        [mongo]
-        uri        = "mongodb+srv://apod_app:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net"
-        db_name    = "space_gallery"
-        collection = "favorites"
+Rebuild the scene after changing `frontend/src`:
 
-- Access in code with `st.secrets["section"]["key"]` or attribute style (`st.secrets.api.nasa_apod_key`). 
-- On **Streamlit Community Cloud**, paste the same TOML content in your app’s **Secrets** (do not commit the file).
+```bash
+cd frontend && npm ci && npm run build
+```
 
-### **Usage**
+Refresh the saved copies:
 
-Run locally:
+```bash
+python tools/refresh_snapshots.py
+```
 
-        streamlit run app.py
+## Credits
 
-Workflow:
-1. Use the sidebar **Pages** to switch: **APOD**, **Space Search Gallery**, **Earth Events**, **NEOs This Week**.
-2. In **APOD**, pick a date or random → preview → export a share card → ⭐ to save in favorites.
-3. In **Gallery**, search e.g., “Aurora” → open original → (optional) save as favorite.
-4. In **Earth Events**, filter and explore on the map; open event detail links.
-5. In **NEOs**, search by single date or a ≤7-day range; sort table; open “More info”.
+The code is under the [MIT License](LICENSE). The textures, star data and font have their own licences, listed in [CREDITS.md](CREDITS.md).
 
----
-
-## **Design Notes**
-
-- **APIs chosen for broad appeal & low friction**
-  - **APOD**: iconic daily image/video, small JSON schema; great for demos.
-  - **NASA Images & Video Library**: no key required; `/search` and `/asset/{nasa_id}` cover most gallery needs.
-  - **EONET v3**: human-readable categories & events; works well with maps.
-  - **NeoWs**: approachable feed with dates and close-approach details (≤7-day windows).
-
-- **Secrets & deployment**  
-  Native `secrets.toml` keeps keys out of your repo locally, and Streamlit Cloud provides a secure Secrets UI on deploy. 
-
-- **Caching strategy**  
-  `@st.cache_data` for pure fetch/transform; `@st.cache_resource` for the MongoDB client. This keeps UI snappy while avoiding redundant connections.
-
-- **Share card design**  
-  `Pillow` + `qrcode` to render a social-ready PNG (1200×630) with title/date/caption overlay and a QR deep link.
-
----
-
-## **Limitations**
-- **Rate limits**: free NASA keys (and `DEMO_KEY`) may throttle; APOD/NeoWs/EONET calls include timeouts and user-facing errors. :contentReference[oaicite:13]{index=13}
-- **Data availability**: some dates have videos (APOD) or no imagery (gallery queries) → UI handles fallbacks gracefully.
-- **Local QR links**: on `localhost`, QR deep links are rewritten to LAN IP for phone testing; in Cloud they use the public URL.
-
----
-
-## **Roadmap**
-- Gallery favorites with tags/notes (Mongo).
-- EONET cluster markers & time slider.
-- NEOs: hazard filters, color-coded LD risk bands, mini charts.
-- Optional EPIC “Blue Marble Today” page.
-
----
-
-## **License**
-This project is licensed under the MIT License. See the `LICENSE` file for details.
-
----
-
-## **Contact**
-For questions or feedback:
-- LinkedIn: https://www.linkedin.com/in/brejesh-balakrishnan-7855051b9/
-- GitHub: https://github.com/brej-29
-
----
-
-## **References**
-- **NASA API Portal** (APIs & key registration): https://api.nasa.gov/
-- **NASA Image & Video Library API** (search & asset): example collection docs / Postman overview.
-- **EONET v3** (events, categories): https://eonet.gsfc.nasa.gov/docs/v3 and live categories endpoint.
-- **Asteroids NeoWs** (feed, lookup, browse): dataset/API description. https://data.nasa.gov/dataset/asteroids-neows-api
-- **Streamlit secrets** (secrets.toml & Cloud secrets): docs pages.
+Made by Brejesh Balakrishnan. [GitHub](https://github.com/brej-29), [LinkedIn](https://www.linkedin.com/in/brejesh-balakrishnan-7855051b9/).

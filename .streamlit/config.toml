@@ -1,2 +1,22 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
 [theme]
 base = "dark"
+primaryColor = "#ffc46b"
+backgroundColor = "#050608"
+secondaryBackgroundColor = "#12141a"
+textColor = "#f4efe4"
+font = "'Google Sans Flex', sans-serif"
+headingFont = "'Google Sans Flex', sans-serif"
+baseRadius = "4px"
+buttonRadius = "full"
+borderColor = "#ffffff2e"
+chartCategoricalColors = ["#338ced", "#e76624", "#00a888"]
+# Named colours used in labels, matched to the markers on the globe.
+orangeTextColor = "#f07a3a"
+blueTextColor = "#4aa0f5"
+greenTextColor = "#1fbf9c"

@@ -100,7 +100,7 @@ def test_snapshots_load(name):
 def test_habitable_zones():
     inner, outer = worlds.mild_zone(1, 5772)
     assert (inner, outer) == (pytest.approx(0.95, abs=0.01), pytest.approx(1.68, abs=0.01))
-    df = worlds.table(json.loads((feeds.SNAPSHOTS / "exoplanets.json").read_text())["data"])
+    df = worlds.table(json.loads((feeds.SNAPSHOTS / "exoplanets.json").read_text(encoding="utf-8"))["data"])
     t1 = worlds.system(df, "TRAPPIST-1")
     assert len(t1["planets"]) == 7
     assert {p[-1] for p in t1["in_zone"]} == {"e", "f", "g"}
@@ -109,7 +109,7 @@ def test_habitable_zones():
 
 
 def test_every_known_system_can_be_drawn():
-    df = worlds.table(json.loads((feeds.SNAPSHOTS / "exoplanets.json").read_text())["data"])
+    df = worlds.table(json.loads((feeds.SNAPSHOTS / "exoplanets.json").read_text(encoding="utf-8"))["data"])
     hosts = worlds.hosts(df)
     assert len(hosts["x"]) == 3 * len(hosts["name"]) == 3 * len(hosts["year"])
     for name in hosts["name"][::25]:
@@ -136,3 +136,8 @@ def test_saved_items_from_the_browser_are_checked():
 @pytest.mark.parametrize(("x", "text"), [(0, "0"), (0.0123, "0.0123"), (4.23, "4.23"), (40.54, "40.5"), (2769, "2,770"), (72889, "72,900")])
 def test_number(x, text):
     assert ui.number(x) == text
+
+
+def test_day_reads_the_same_everywhere():
+    assert ui.day(date(2026, 3, 5)) == "5 March"
+    assert ui.day(datetime(2026, 12, 24, 10, tzinfo=UTC)) == "24 December"

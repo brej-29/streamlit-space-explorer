@@ -51,7 +51,7 @@ JOBS = {
 def save(name: str) -> str:
     data = JOBS[name]()
     text = json.dumps({"as_of": datetime.now(UTC).isoformat(timespec="seconds"), "data": data}, separators=(",", ":"), ensure_ascii=False)
-    (feeds.SNAPSHOTS / f"{name}.json").write_text(text)
+    (feeds.SNAPSHOTS / f"{name}.json").write_text(text, encoding="utf-8")
     return f"{name}: {len(data)} entries, {len(text) / 1000:,.0f} kB"
 
 

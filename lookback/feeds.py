@@ -27,6 +27,7 @@ MOON_KM = 384_400
 AU_KM = 149_597_870.7
 APOD_FIRST = date(1995, 6, 16)
 RETRY_AFTER = 180  # seconds to leave a failing service alone
+RETRY_STATION = 3600  # CelesTrak refuses some networks outright, so don't keep the page waiting
 
 
 @dataclass
@@ -48,15 +49,15 @@ def _snapshot(name: str) -> Feed:
     path = SNAPSHOTS / f"{name}.json"
     if not path.exists():
         return Feed(None, live=False)
-    raw = json.loads(path.read_text())
+    raw = json.loads(path.read_text(encoding="utf-8"))
     return Feed(raw["data"], live=False, as_of=datetime.fromisoformat(raw["as_of"]))
 
 
-def _load(name: str, fetch: Callable[..., Any], *args: Any) -> Feed:
+def _load(name: str, fetch: Callable[..., Any], *args: Any, retry: int = RETRY_AFTER) -> Feed:
     """Run a cached fetch. On failure fall back, and stop retrying for a while."""
     key = f"{name}:{args}"
     failures = _failures()
-    if time.time() - failures.get(key, 0) > RETRY_AFTER:
+    if time.time() - failures.get(key, 0) > retry:
         try:
             data, stamp = fetch(*args)
             return Feed(data, live=True, as_of=datetime.fromtimestamp(stamp, UTC))
@@ -129,7 +130,7 @@ def events() -> Feed:
 
 @st.cache_data(show_spinner=False, ttl=6 * 3600)
 def _station() -> tuple[list[str], float]:
-    text = _get("https://celestrak.org/NORAD/elements/gp.php", CATNR=25544, FORMAT="TLE").text
+    text = _get("https://celestrak.org/NORAD/elements/gp.php", timeout=5, CATNR=25544, FORMAT="TLE").text
     lines = [line.rstrip() for line in text.splitlines()]
     tle = [next(x for x in lines if x.startswith("1 ")), next(x for x in lines if x.startswith("2 "))]
     return tle, time.time()
@@ -137,7 +138,7 @@ def _station() -> tuple[list[str], float]:
 
 def station() -> Feed:
     """Orbital elements of the International Space Station. No snapshot: they go stale in days."""
-    return _load("station", _station)
+    return _load("station", _station, retry=RETRY_STATION)
 
 
 @st.cache_data(show_spinner=False, ttl=3600)

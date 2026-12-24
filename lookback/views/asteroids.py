@@ -65,7 +65,7 @@ with st.container(key="hero"):
         if rock:
             verb = "passed" if when(rock) < now else "passes"
             ui.facts([
-                (f"{ui.number(rock['km'])} km", f"from Earth when it {verb} on {when(rock):%-d %B at %H:%M} UTC"),
+                (f"{ui.number(rock['km'])} km", f"from Earth when it {verb} on {ui.day(when(rock))} at {when(rock):%H:%M} UTC"),
                 (f"{rock['moons']:.1f}×", "the distance to the Moon"),
                 (f"{ui.number(rock['v'] * 3600)} km/h", f"relative to Earth. London to New York in {5570 / rock['v'] / 60:.0f} minutes."),
                 (f"{ui.number(rock['size'], 2)} m", "across, measured directly" if rock["measured"] else "across, estimated from its brightness"),

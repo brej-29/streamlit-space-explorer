@@ -50,7 +50,7 @@ with st.container(key="hero"):
 
     event = by_id.get(st.session_state.get("event"))
     if event:
-        rows = [(names[event["kind"]], event["title"]), (f"{date.fromisoformat(event['since']):%-d %B}", "first reported")]
+        rows = [(names[event["kind"]], event["title"]), (ui.day(date.fromisoformat(event["since"])), "first reported")]
         if event["size"]:
             rows.append((event["size"], "at the latest measurement"))
         ui.facts(rows)

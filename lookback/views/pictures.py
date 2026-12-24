@@ -64,10 +64,11 @@ with st.container(key="more"):
     item = feed.data
     with frame:
         if item and item["full"]:
+            shown = date.fromisoformat(item["date"])
             ui.html(
                 f'<figure class="lb-frame"><img src="{ui.esc(feeds.resized(item["full"], 2000))}" '
                 f'alt="{ui.esc(item["alt"] or item["title"])}"><figcaption><h1>{ui.esc(item["title"])}</h1>'
-                f"<p>Astronomy Picture of the Day, {date.fromisoformat(item['date']):%-d %B %Y}. {ui.esc(item['credit'])}</p>"
+                f"<p>Astronomy Picture of the Day, {ui.day(shown)} {shown.year}. {ui.esc(item['credit'])}</p>"
                 "</figcaption></figure>"
             )
         else:

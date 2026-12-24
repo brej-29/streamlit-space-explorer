@@ -23,7 +23,8 @@ page = st.navigation(list(PAGES.values()), position="hidden")
 scene = next(name for name, p in PAGES.items() if p.url_path == page.url_path)
 
 with st.container(key="styles"):
-    st.html(f"<style>{(HERE / 'stage.css').read_text()}{(HERE / 'style.css').read_text()}</style>")
+    css = "".join((HERE / name).read_text(encoding="utf-8") for name in ("stage.css", "style.css"))
+    st.html(f"<style>{css}</style>")
 
 # The camera leaves before the page starts loading its data.
 stage.fly_to(scene)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from html import escape as esc
 
 import streamlit as st
@@ -54,7 +55,12 @@ def source(feed: Feed, name: str) -> None:
     if feed.live and feed.as_of:
         note(f"Live from {name}, checked at {feed.as_of:%H:%M} UTC.")
     elif feed.data and feed.as_of:
-        note(f"This is a saved copy from {feed.as_of:%-d %B %Y}, because {name} isn't answering.")
+        note(f"This is a saved copy from {day(feed.as_of)} {feed.as_of.year}, because {name} isn't answering.")
+
+
+def day(d: date) -> str:
+    """"5 March". Spelled out because the strftime code for it differs on Windows."""
+    return f"{d.day} {d:%B}"
 
 
 def number(x: float, digits: int = 3) -> str:

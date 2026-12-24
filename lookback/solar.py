@@ -15,7 +15,7 @@ FIRST, LAST = date(1800, 1, 1), date(2049, 12, 31)
 
 @cache
 def planets() -> dict[str, dict]:
-    return {p["id"]: p for p in json.loads(DATA.read_text())["planets"]}
+    return {p["id"]: p for p in json.loads(DATA.read_text(encoding="utf-8"))["planets"]}
 
 
 @dataclass

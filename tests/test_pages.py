@@ -63,3 +63,11 @@ def test_flying_to_an_event():
     app.selectbox(key="event").select_index(0).run()
     assert not app.exception
     assert "first reported" in words(app)
+
+
+def test_nothing_that_only_works_on_one_system():
+    """Windows has no "%-d", and reads text as cp1252 unless told otherwise."""
+    for path in [ROOT / "app.py", *(ROOT / "lookback").rglob("*.py")]:
+        source = path.read_text(encoding="utf-8")
+        assert ":%-" not in source, path
+        assert ".read_text()" not in source, path

@@ -132,8 +132,8 @@ def stars(work: Path) -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     celestial = work / "d3-celestial/package/data"
     plx = parallaxes(work)
-    catalogue = json.loads((celestial / "stars.8.json").read_text())["features"]
-    names = json.loads((celestial / "starnames.json").read_text())
+    catalogue = json.loads((celestial / "stars.8.json").read_text(encoding="utf-8"))["features"]
+    names = json.loads((celestial / "starnames.json").read_text(encoding="utf-8"))
 
     rows, index, labels = [], {}, []
     for f in catalogue:
@@ -163,7 +163,7 @@ def stars(work: Path) -> None:
     packed[:, 5] = np.round(np.clip(arr[:, 5], -0.5, 3) * 1000)
     (DATA / "stars.bin").write_bytes(packed.tobytes())
 
-    figures = json.loads((work / "astraeus-data-constellations/package/data/figures.json").read_text())
+    figures = json.loads((work / "astraeus-data-constellations/package/data/figures.json").read_text(encoding="utf-8"))
     # A few vertices are given as [ra, dec] rather than a star; those have no distance, so skip them.
     segments = [
         [index[a], index[b]]

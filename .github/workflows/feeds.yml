@@ -1,0 +1,34 @@
+name: Live data
+
+# NASA moves its services now and then. This fetches every feed once a week,
+# checks the app can still read it, and changes nothing.
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  feeds:
+    name: Every feed still answers
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt pytest
+      - name: Fetch every feed, trying three times
+        run: |
+          for attempt in 1 2 3; do
+            python tools/refresh_snapshots.py && exit 0
+            sleep 60
+          done
+          exit 1
+      - name: Run the app on the fresh data
+        run: pytest

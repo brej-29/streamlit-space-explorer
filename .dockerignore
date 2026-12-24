@@ -1,0 +1,9 @@
+*
+!app.py
+!requirements.txt
+!LICENSE
+!CREDITS.md
+!lookback
+!static
+!.streamlit/config.toml
+**/__pycache__

@@ -77,10 +77,10 @@ Browse the Astronomy Picture of the Day back to 1995 and NASA's image library. S
 
 ### 🔗 Jump straight in
 
-| | |
-| --- | --- |
-| 💍 [Saturn and the shadow on its rings](https://space-explorer-brejesh.streamlit.app/planets?planet=Saturn) | 🌊 [TRAPPIST-1, seven rocky planets](https://space-explorer-brejesh.streamlit.app/worlds?star=TRAPPIST-1) |
-| 🔴 [Mars, where sunsets are blue](https://space-explorer-brejesh.streamlit.app/planets?planet=Mars) | 🎄 [The picture for Christmas Eve 2026](https://space-explorer-brejesh.streamlit.app/pictures?day=2026-12-24) |
+- 💍 [Saturn and the shadow on its rings](https://space-explorer-brejesh.streamlit.app/planets?planet=Saturn)
+- 🔴 [Mars, where sunsets are blue](https://space-explorer-brejesh.streamlit.app/planets?planet=Mars)
+- 🌊 [TRAPPIST-1 and its seven rocky planets](https://space-explorer-brejesh.streamlit.app/worlds?star=TRAPPIST-1)
+- 🎄 [The Astronomy Picture of the Day for Christmas Eve 2026](https://space-explorer-brejesh.streamlit.app/pictures?day=2026-12-24)
 
 ## 🚀 Run it
 

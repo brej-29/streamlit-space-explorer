@@ -1,0 +1,43 @@
+/* The scene, its labels and the distance ruler. These live outside Streamlit's tree. */
+html, body { background: #000; }
+#lookback { position: fixed; inset: 0; z-index: -1; opacity: 0; transition: opacity 1.6s ease; }
+#lookback.on { opacity: 1; }
+#lookback canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lb-veil { position: absolute; inset: 0; background: #020203; opacity: 0; }
+.lb-labels::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #000000c4 12%, #00000080 30%, #0000 46%); transition: opacity 1.2s; }
+[data-scene=home] .lb-labels::after { opacity: 0; }
+.lb-labels { position: absolute; inset: 0; overflow: hidden; }
+.lb-labels span, .lb-tip {
+  position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform;
+  font: 500 13px/18px "Google Sans Flex", sans-serif; color: #d9d4c8; text-shadow: 0 0 6px #000, 0 0 2px #000;
+}
+.lb-labels .key { color: #fff; font-weight: 650; }
+.lb-labels .dim { color: #8f9bb0; }
+.lb-labels .green { color: #86d6ab; }
+.lb-tip { padding: 4px 9px; background: #000c; color: #fff; opacity: 0; transition: opacity .15s; }
+#lookback-ruler {
+  position: fixed; right: 0; top: 96px; bottom: 34px; width: 190px; z-index: 5; pointer-events: none;
+  font-family: "Google Sans Flex", sans-serif; color: #a8a294; text-shadow: 0 0 7px #000, 0 0 2px #000;
+}
+.lb-track { position: absolute; inset: 0; border-right: 1px solid #ffffff2e; margin-right: 18px; }
+.lb-track i { position: absolute; right: 0; width: 7px; height: 1px; background: #ffffff59; }
+.lb-track b {
+  position: absolute; right: 15px; transform: translateY(50%); white-space: nowrap;
+  font-weight: 450; font-size: 12px; line-height: 1; transition: opacity .3s; opacity: .62;
+}
+.lb-track b.near { opacity: 0; }
+.lb-mark { position: absolute; right: 0; width: 190px; transform: translateY(50%); text-align: right; padding-right: 32px; }
+.lb-mark::after { content: ""; position: absolute; right: 13px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: #ffcf8a; box-shadow: 0 0 14px 3px #ffb04a8c; }
+.lb-mark strong { display: block; font-size: 17px; line-height: 1.1; font-weight: 650; color: #fff; white-space: nowrap; }
+.lb-mark span { display: block; font-size: 12px; line-height: 1.25; color: #c4beb0; white-space: nowrap; }
+body.lb-drag, body.lb-drag * { cursor: grabbing !important; }
+body.lb-hot { cursor: pointer; }
+.lb-plain body { background: radial-gradient(120% 90% at 70% 110%, #12233f 0, #04060b 45%, #000 75%); }
+/* No room for the whole ruler on a phone, so keep the clock. */
+@media (max-width: 1000px) {
+  #lookback-ruler { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); right: 12px; width: auto; height: 46px; }
+  .lb-track { position: static; border: 0; margin: 0; }
+  .lb-track b, .lb-track i { display: none; }
+  .lb-mark { position: static; transform: none; width: auto; padding: 6px 32px 6px 13px; background: #07080bd9; border-radius: 23px; }
+  .lb-mark::after { right: 12px; }
+}

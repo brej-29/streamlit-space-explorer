@@ -1,8 +1,6 @@
-streamlit>=1.36
+streamlit>=1.69,<2
 requests>=2.32
-pymongo[srv]>=4.8
-python-dateutil>=2.9
-Pillow>=10.4
-qrcode[pil]>=7.4
-pydeck>=0.9
 pandas>=2.2
+altair>=5.5
+Pillow>=11
+qrcode>=8

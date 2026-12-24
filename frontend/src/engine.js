@@ -51,6 +51,13 @@ class Labels {
     this.items.sort((a, b) => b.rank - a.rank)
     for (const it of this.items) {
       const box = [it.x + 8, it.y - 11, it.x + 20 + it.text.length * 7.4, it.y + 11]
+      if (this.w > 1000 && it.cls === 'key' && box[2] > this.w - 145) {
+        // The chosen thing always keeps its name. Near the ruler, it moves to the left side.
+        const shift = box[2] - box[0] + 24
+        it.x -= shift
+        box[0] -= shift
+        box[2] -= shift
+      }
       if (this.w > 1000 && box[2] > this.w - 145) continue // the ruler's space
       if (boxes.some((o) => box[0] < o[2] && box[2] > o[0] && box[1] < o[3] && box[3] > o[1])) continue
       boxes.push(box)

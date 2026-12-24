@@ -1,0 +1,41 @@
+name: Release
+
+# Publishing a release builds the container and puts it on GitHub Packages.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and check it starts
+        run: |
+          docker build -t lookback .
+          docker run -d --name lookback -p 8501:8501 lookback
+          curl --fail --silent --show-error --retry 20 --retry-delay 2 --retry-all-errors http://localhost:8501/_stcore/health
+      - name: Sign in to GitHub Packages
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Publish for Intel and ARM
+        run: |
+          docker run --privileged --rm tonistiigi/binfmt --install arm64
+          docker buildx create --use
+          docker buildx build --push \
+            --platform linux/amd64,linux/arm64 \
+            --label "org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --label "org.opencontainers.image.description=Fly from the sunrise over Earth to the oldest light in the universe" \
+            --label "org.opencontainers.image.licenses=MIT" \
+            --annotation "index:org.opencontainers.image.source=https://github.com/${{ github.repository }}" \
+            --annotation "index:org.opencontainers.image.description=Fly from the sunrise over Earth to the oldest light in the universe" \
+            --annotation "index:org.opencontainers.image.licenses=MIT" \
+            -t "$IMAGE:${TAG#v}" -t "$IMAGE:latest" .
